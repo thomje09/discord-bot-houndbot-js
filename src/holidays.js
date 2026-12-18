@@ -12,8 +12,7 @@ const client = require('./client.js');
 function scheduleHolidayPost() {
     const now = new Date();
     const next = new Date(now);
-    //next.setHours(9, 0, 0, 0); // 9:00am
-    next.setHours(15, 0, 0, 0); // TEST: 3:00pm
+    next.setHours(9, 0, 0, 0); // 9:00am
 
     if (next <= now) next.setDate(next.getDate() + 1); // already passed? → tomorrow
 
@@ -44,7 +43,7 @@ function Random_Holiday_of_the_Day() {
     const holidayChannel = client.channels.cache.get(process.env.DISCORD_HOLLIDAY_CHAT_ID);
 
     try {
-        const data = fs.readFileSync('./Random Holidays.txt', 'utf8');
+        const data = fs.readFileSync('./data/Random Holidays.txt', 'utf8');
         const lines = data.split('\n');
 
         let holidayMessage = "No special holiday found... Hmmm.. yell at Hound4004 to fix me!";
@@ -63,14 +62,15 @@ function Random_Holiday_of_the_Day() {
         // Moveable holidays (computed)
         const easter = easterDate(today.getFullYear());
         if ((todayMonth === (easter.getMonth() + 1)) && (todayDay === easter.getDate())) {
-            holidayMessage = holidayMessage = "And Happy Easter 🐇";
+            holidayMessage = holidayMessage + " And Happy Easter 🐇";
         }
 
         const thanksgiving = thanksgivingDate(today.getFullYear());
         if ((todayMonth === (thanksgiving.getMonth() + 1)) && (todayDay === thanksgiving.getDate())) {
-            holidayMessage = holidayMessage = "And Happy Thanksgiving 🦃";
+            holidayMessage = holidayMessage + " And Happy Thanksgiving 🦃";
         }
 
+        //send it!
         const formattedDate = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
         holidayChannel.send(`📅 **${formattedDate}**\n🎉 Today's Random Holiday: **${holidayMessage}**`);
         lastHolidayDate = fullDate;

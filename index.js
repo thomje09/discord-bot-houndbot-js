@@ -29,7 +29,7 @@ require('./src/welcome.js'); // run welcome bot
 require('./src/reactionRoles.js'); // run reaction rolls
 
 const { scheduleHolidayPost } = require('./src/holidays.js');
-const { Random_Holiday_of_the_Day } = require('./src/holidays.js');
+//const { Random_Holiday_of_the_Day } = require('./src/holidays.js');
 const { handleUploads } = require('./src/youtube.js');
 
 
