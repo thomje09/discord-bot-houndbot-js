@@ -1,10 +1,30 @@
 // ============================================================================================================
 // Houndbot4004
 // holidays.js
-// last updated: (11/21/2026)
+// last updated: (12/18/2026)
 // ============================================================================================================
 const fs = require("fs");
 const client = require('./client.js');
+
+//========================================================================
+// Daily scheduler — fires at 9:00 AM - last updated (12/18/2026)
+//========================================================================
+function scheduleHolidayPost() {
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(9, 0, 0, 0); // 9:00am
+    if (next <= now) next.setDate(next.getDate() + 1); // already passed? → tomorrow
+
+    const delay = next - now;
+    console.log(`📅 Next holiday post: ${next.toString()}`);
+
+    setTimeout(() => {
+        Random_Holiday_of_the_Day();
+        scheduleHolidayPost(); // re-arm for tomorrow
+    }, delay);
+}
+
+
 //========================================================================
 // Random Holiday of the Day - last updated (3/28/2026)
 //========================================================================
@@ -50,4 +70,5 @@ function Random_Holiday_of_the_Day() {
 //========================================================================
 // END Random Holiday
 //========================================================================
-module.exports = { Random_Holiday_of_the_Day };
+module.exports = { Random_Holiday_of_the_Day, scheduleHolidayPost };
+

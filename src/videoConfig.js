@@ -5,7 +5,7 @@
 // This is for mesage templates, and other changeable things used in the main index
 // ============================================================================================================
 
-
+/*
 module.exports = {
     Discord_Video_channel: process.env.DISCORD_Video_ID,
     messageTemplateMCN: "**<@&1107297102788300911>** **<@&1107294677171974207>**  **{author}** just Posted a News Video: **{title}**! **{url}** go check it out!👍",
@@ -14,13 +14,13 @@ module.exports = {
     channel_id: process.env.CHANNEL_Video_ID,
     watchInterval: 80000
 }
-
+*/
 
 // ============================================================================================================
 //The following code to be un-commented when the bot is being worked on to prevent un-nesisary pinging
 // ============================================================================================================
 
-/*
+
 var Wip_Msg = " I am being tested right now, this is only here because my brains are being torn apart! This is a much better message than getting pinged!"
 module.exports = {
     Discord_Video_channel: process.env.DISCORD_Video_ID,
@@ -30,7 +30,7 @@ module.exports = {
     channel_id: process.env.CHANNEL_Video_ID,
     watchInterval: 80000
 }
-*/
+
 
 // ============================================================================================================
 //The following code to be un-commented when the bot is being worked on to prevent un-nesisary pinging

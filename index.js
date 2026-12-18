@@ -1,6 +1,6 @@
 // ============================================================================================================
 // This is Hound4004's Discord bot called Houndbot4004 for his Discorder Server "Houndcord4004" 
-// This bot's index was last updated (11/21/2026)
+// This bot's index was last updated (12/18/2026)
 // ============================================================================================================
 
 // ============================================================================================================
@@ -19,7 +19,7 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 // ============================================================================================================
-// Grab and start all needed and stand alone files Updated (11/21/2026)
+// Grab and start all needed and stand alone files Updated (12/18/2026)
 // ============================================================================================================
 const client = require('./src/client.js');
 const { Events } = require('discord.js');
@@ -28,6 +28,7 @@ require('./src/messageHandler.js'); // run mesage handelers (fun + swear bot det
 require('./src/welcome.js'); // run welcome bot
 require('./src/reactionRoles.js'); // run reaction rolls
 
+const { scheduleHolidayPost } = require('./src/holidays.js');
 const { Random_Holiday_of_the_Day } = require('./src/holidays.js');
 const { handleUploads } = require('./src/youtube.js');
 
@@ -57,7 +58,6 @@ client.on('shardReconnecting', (shardId) => {
 // ============================================================================================================
 //files data: and logged in Last updated (3/25/2026)
 // ============================================================================================================
-
 const keepAlive = require('./server.js');
 
 client.once(Events.ClientReady, c => {
@@ -68,7 +68,7 @@ client.once(Events.ClientReady, c => {
 });
 
 //========================================================================
-//start_up() function| run all functions | last Updated (11/12/2026)
+//start_up() function| run all functions | last Updated (12/18/2026)
 //========================================================================
 function start_up() {
   console.log("📍 start_up: Starting handleUploads...");
@@ -76,8 +76,9 @@ function start_up() {
   setInterval(handleUploads, 300000); // every 5 minutes
 
   console.log("📍 start_up: Setting Random Holiday function...");
-  Random_Holiday_of_the_Day();
-  setInterval(Random_Holiday_of_the_Day, 12 * 60 * 60 * 1000); // Check every 12 hours
+  scheduleHolidayPost(); //function on holidays.js
+  //Random_Holiday_of_the_Day();
+  //setInterval(Random_Holiday_of_the_Day, 12 * 60 * 60 * 1000); // Check every 12 hours
 
   console.log("✅ start_up: All functions started!");
 }
@@ -88,7 +89,7 @@ function start_up() {
 Bot_Alive();
 function Bot_Alive() {
   login_do();
-  keepAlive(); // keepAlive() on server.js
+  keepAlive(); // function on server.js
 }
 
 function login_do() {
