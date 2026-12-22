@@ -9,6 +9,6 @@
 // 1 = WIP message, no pings (safe while editing)
 // 2 = "Everyone" test message (test video function without role pings)
 
-const TEST_MODE = 1;
+const TEST_MODE = 0;
 
 module.exports = { TEST_MODE };
